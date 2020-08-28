@@ -24,7 +24,7 @@ A certificate is a proclamation of the _issuer_:
 
 _I, the __issuer__ (Bob), herewith proclaim, that this public key belongs to the __subject__ (Alice). I sign it._
 
-A certificate contains at least: Subject (name, id or both), issuer (name, id or both), subjects' public key. There is usually a valid since and until timestamp. Lets use the abbreviation: cert(B,A) - B signed A.
+A certificate contains at least: Subject (name, id or both), issuer (name, id or both), subjects' public key. There is usually a valid since and until timestamp. Lets use the abbreviation: *cert(B,A) - B signed A*.
 
 ## Verifying
 Even Alice would be interested in getting this certificate. Why is that? She could present this certificate others, e.g. C(lara). Clara would try to verify the signature.
