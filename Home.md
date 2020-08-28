@@ -25,3 +25,31 @@ A certificate is a proclamation of the _issuer_:
 _I, the __issuer__ (Bob), herewith proclaim, that this public key belongs to the __subject__ (Alice). I sign it._
 
 A certificate contains at least: Subject (name, id or both), issuer (name, id or both), subjects' public key. There is usually a valid since and until timestamp.
+
+## Verifying
+Even Alice would be interested in getting this certificate. Why is that? She could present this certificate others, e.g. C(lara). Clara would try to verify the signature.
+
+She can do so if she has got _issuers'_ public key. Clara could verify that Bob proclaimed that the public key belongs to Alice. Clara could use this key, if she trusts Bob. We are going to discuss this special kind of trust very soon.
+
+# ASAP Certificate concepts
+The previous considerations are the basics of digital certificates. This library adds a view concepts.
+
+## Identity Assurance and Signing Failure
+Singing a public key is a very critical moment in each PKI. An _issuer__ must ensure that s/he is not fouled by an attacker. There is always a probability to sign the wrong _subject_, though.
+
+### Signing Failure
+We use the term _signing failure_ for this probability. Probabilities rang from 0% (never happens) to 100% (always happens). We use integer numbers from 0 (never makes any mistake) to 10 (is always cheated).
+
+Each person in our PKI can define a _signing failure_ for any other person. This number is never published. The _signing failure_ describes e.g. Alice' estimate how easy Bob can be cheated. Most likely, estimations of Alice and Clara will differ.
+
+_Signing failure_ is *not* a measure of how persons like each other. Alice and Bob could be very close friends. Nevertheless, Alice could estimate that Bob is somewhat sloppy in this matter. Maybe, it is part of his charming nature. It makes his certificates not better, though. Maybe, Clara does not like Alice at all but has admit that she is very thorough in this matter.
+
+The _Signing failure_ estimation is not a measure of friendship but of thoroughness.
+
+In this lib
+* the _signing failure_ of the person itself is always set to 0. We never make mistakes. 
+* _Signing failure_ of others can never be better than 1. Only we are perfect. 
+
+There is a serious reason. We come back to it soon.
+
+
