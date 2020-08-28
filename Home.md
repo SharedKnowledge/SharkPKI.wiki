@@ -33,6 +33,11 @@ She can do so if she has got _issuers'_ public key. Clara could verify that Bob 
 
 # ASAP Certificate concepts
 The previous considerations are the basics of digital certificates. This library adds a view concepts.
+But before that; here are some general settings:
+
+* Key pairs are automatically removed after **one year**. They an be refreshed earlier but they will no longer exists. Users have to meet again 
+exchange their new keys.
+
 
 ## Identity Assurance and Signing Failure
 Singing a public key is a very critical moment in each PKI. An _issuer_ must ensure that s/he is not fouled by an attacker. There is always a probability to sign the wrong _subject_, though.
@@ -99,9 +104,11 @@ Answer: The _identity assurance_ is 36% = 4 in our example.
 ### broken certificate chain - what assurance now.
 Lets assume we don't have a public key of Bob. Maybe we have no certificate from Alice (cert(A,B)) or this certificate is outdated. What now? We have a signed message. We have got the required public key. It is signed by Clara. Her key is signed by Bob. We cannot verify Bob. But hey, there are so many persons involved. This must count for something.
 
-No, it does not. It is not about friendship or rating social networks etc. It is simple calculation. We cannot verify Bobs' certificate. We have no idea of he even [TODO..]
+No, it does not. It is not about social relations. It is simple calculation. We cannot verify Bobs' certificate. We have no idea of there is even some real person behind this public key. The whole Bob, Clara, David chain can be a ploy. (Does this situation reminds you on a certificate authority you never met which put some keys on your phone or computer anyway? Stricking similarities.).
 
-_Identity assurance_ is 0 if we have not received a public key and their is no chain of certificates that lead to 
+If you know those people, meet them and exchange keys.
+
+_Identity assurance_ is 0 if we have not got a public key directly and if their is no unbroken chain of certificates that leads to the sender.
 
 ## Rules for better assurance
 How can we improve identity assurance.
