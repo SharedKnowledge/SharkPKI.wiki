@@ -103,9 +103,9 @@ We could set the _signature failure_ of each person to its minimum (1 = 10%) whi
 
 * 0 hops: _Identity assurance_ is 10 if we met the person directly.
 * 1 hop: We met a person A who met person B. _Identity assurance_ of B would be 90% = 9 on our side.
-* 2 hops: 0,9*0,9 = 0,81 = 81% = 8
-* 3 hops: 0,9*0,9*0,9 = 0,729 = 73% = 7
-* etc.
+* 2 hops: 0,9 * 0,9 = 0,81 = 81% = 8
+* 3 hops: 0,9 * 0,9 * 0,9 = 0,729 = 73% = 7
+* ...
 
 The series of number is obvious: 10,9,8,7,6 etc. We defined the best _signing failure_ to be 1 to get that effect. A minimum failure of 0 would keep users in a mistaken feeling of pure safety. 
 
