@@ -1,7 +1,7 @@
 # Concept
 This library provides a public key infrastructure (PKI). It is based on [ASAP](https://github.com/SharedKnowledge/ASAPJava/wiki), a routing protocol specialized decentralized networks, especially ad-hoc networks.
 
-The concept is very close to PGP but easier to integrate into a ASAP environment. The library allows
+The concept is very close to PGP but easier to integrate into an ASAP environment. The library allows
 
 * creating RSA keys
 * create certificates
@@ -13,9 +13,9 @@ The very core of each certificate is a public key of a user, lets say A(lice). A
 
 A PKI is as save as the relation between a real person and its public available key can be guaranteed. 
 
-Attackers try to impersonate others. An attacker, lets call him Mallory, would another person (e.g. Bob) that he is actually Alice. Each good PKI should give Bob to verify issuers claim. That's not an issue of computer science - it is about real world. 
+Attackers try to impersonate others. An attacker, lets call him Mallory, would another person (e.g. Bob) that he is actually Alice. Each good PKI should give Bob enough time and the means to verify issuers claim. That's not an issue of computer science - it is about real world. 
 
-Receivers of a public key must ensure that this key belongs to the person (technical term: _subject_). Mallory will always try to trick others. He is to blame. But receives are even more to blame if they neglect to perform a reasonable checking. Bob should look at Mallory, ask for an ID or something like that and realize that he is not Alice.
+Receivers of a public key must ensure that this key belongs to the person (technical term: _subject_). Mallory will always try to trick others. He is to blame. But receivers are even more to blame if they neglect to perform a reasonable checking. Bob should look at Mallory, ask for an ID or something like that and realize that he is not Alice.
 
 ## Signing
 Receivers can create a certificate if they are convinced of _subjects'_ identity. Alice met Bob for instance. Bob is convinced that he really met Alice. He would take the public key, add the name Alice (and a view other parameters) and sign it. Bob becomes _issuer_ of a certificate.
@@ -35,22 +35,22 @@ She can do so if she has got _issuers'_ public key. Clara could verify that Bob 
 The previous considerations are the basics of digital certificates. This library adds a view concepts.
 
 ## Identity Assurance and Signing Failure
-Singing a public key is a very critical moment in each PKI. An _issuer__ must ensure that s/he is not fouled by an attacker. There is always a probability to sign the wrong _subject_, though.
+Singing a public key is a very critical moment in each PKI. An _issuer_ must ensure that s/he is not fouled by an attacker. There is always a probability to sign the wrong _subject_, though.
 
 ### Signing Failure
-We use the term _signing failure_ for this probability. Probabilities rang from 0% (never happens) to 100% (always happens). We use integer numbers from 0 (never makes any mistake) to 10 (is always cheated).
+We use the term _signing failure_ for this probability. Probabilities range from 0% (never happens) to 100% (always happens). We shorten the numbers and use integer values from 0 (= 0% never makes any mistake) to 10 (= 100% is always cheated).
 
 Each person in our PKI can define a _signing failure_ for any other person. This number is never published. The _signing failure_ describes e.g. Alice' estimate how easy Bob can be cheated. Most likely, estimations of Alice and Clara will differ.
 
-_Signing failure_ is *not* a measure of how persons like each other. Alice and Bob could be very close friends. Nevertheless, Alice could estimate that Bob is somewhat sloppy in this matter. Maybe, it is part of his charming nature. It makes his certificates not better, though. Maybe, Clara does not like Alice at all but has admit that she is very thorough in this matter.
+_Signing failure_ is *not* a measure of how persons like each other. Alice and Bob could be very close friends. Nevertheless, Alice could estimate that Bob is somewhat sloppy in this matter. Maybe, it is part of his charming nature. It makes his certificates not better, though. Maybe, Clara does not like Alice at all but has to admit that she is very thorough in this matter.
 
-The _Signing failure_ estimation is not a measure of friendship but of thoroughness.
+The _signing failure_ estimation is not a measure of friendship but of thoroughness.
 
 Lets use this abbreviation: **sf(B,5) - signing failure of B is estimated 5 (== 50%)**
 
 In this lib we define:
 * sf(ourself, 0). We never make mistakes. 
-* sf(!ourself, 0 <= x <= 10) _Signing failure_ of any other person than ourself can never be better than 1.
+* sf(!ourself, 1 <= x <= 10) _Signing failure_ of any other person than ourself can never be better than 1.
 
 
 The reason is explained very soon.
@@ -58,7 +58,7 @@ The reason is explained very soon.
 ### Identity Assurance
 Public keys are used to sign (and to encrypt) data. A certificate is one example.
 
-By verifying a signature, we verify its sender. But how sure can we be? In other words: What is the probability that we cheated? 
+By verifying a signature, we verify its sender. But how sure can we be? In other words: What is the probability that we are cheated? 
 
 Bob directly received a public key from Alice. In this library, he has to assume that he has not made any mistake. In that case: Bob can be sure of Alice' authorship if he can verify the signature.
 
@@ -70,7 +70,7 @@ It becomes more complex, if Clara *can* verify the signature. She can calculate:
 
 What is the probability that this message is from Alice after a successful verification? 50% of course. Only half of Bobs' certificates are false. The other half is ok.
 
-_Identity Assurance_ is a probability. How sure can we be of senders' identity after a successful verification? It is a chain of keys. Here comes the formula. It is a product.
+_Identity Assurance_ is a probability. How sure can we be of senders' identity after a successful verification? It is a product.
 
 A more complex example. Assume:
 * There are Alice, Bob, Clara and David
@@ -109,7 +109,7 @@ We could set the _signature failure_ of each person to its minimum (1 = 10%) whi
 
 The numerical sequence is obvious: 10,9,8,7,6 etc. We defined the best _signing failure_ to be 1 to get that effect. A minimum failure of 0 would keep users in a mistaken feeling of pure safety (10, 10, 10, ...).
 
-There is no such thing as perfect security. That's a fact but no reason to be afraid. We have to be aware of it and work with it. Each intermediary step make assurance weaker. That's true in the real world as well as in the digital one.
+There is no such thing as perfect security. That's a fact but no reason to be afraid. We have to be aware of it and work with it. Each intermediary step makes assurance weaker. That's true in the real world as well as in the digital one.
 
 Be honest with yourself when estimating _signing failure_. A better number does not increase security. It could only be a delusion. Don't be afraid of uncertainty. Deal with it, embrace it. We can only work with things we realize not with things we hide from ourself. 
 
