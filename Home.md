@@ -109,9 +109,9 @@ We could set the _signature failure_ of each person to its minimum (1 = 10%) whi
 
 The series of number is obvious: 10,9,8,7,6 etc. We defined the best _signing failure_ to be 1 to get that effect. A minimum failure of 0 would keep users in a mistaken feeling of pure safety. 
 
-There is no such thing as perfect security. That's a fact but reason panic or something. We have to be aware of it and work with it. Each intermediary step make assurance weaker.
+There is no such thing as perfect security. That's a fact but no reason to be afraid. We have to be aware of it and work with it. Each intermediary step make assurance weaker. That's true for in the real world as well in the digital one.
 
-Be honest with yourself when estimating _signing failure_. A better number does not increase security. It fakes a wrong feeling. Don' be afraid of uncertainty. Deal with it, embrace it. We can work with things we realize not what we hide from ourself.
+Be honest with yourself when estimating _signing failure_. A better number does not increase security. It would only be a delusion. Don't be afraid of uncertainty. Deal with it, embrace it. We can work with things we realize not what we hide from ourself.
 
 There is just one useful way to a better _identity assurance_: Shorten the chain. Exchange keys with as much persons as you can.
 
