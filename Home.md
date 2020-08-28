@@ -46,9 +46,11 @@ _Signing failure_ is *not* a measure of how persons like each other. Alice and B
 
 The _Signing failure_ estimation is not a measure of friendship but of thoroughness.
 
-In this lib
-* the _signing failure_ of the person itself is always set to 0. We never make mistakes. 
-* _Signing failure_ of others can never be better than 1. Only we are perfect. 
+Lets use this abbreviation: **sf(B,5) - signing failure of B is estimated 5 (== 50%)**
+
+In this lib we define:
+* sf(ourself, 0). We never make mistakes. 
+* sf(!ourself, 0 <= x <= 10) _Signing failure_ of any other person than ourself can never be better than 1.
 
 There is a serious reason. We come back to it soon.
 
