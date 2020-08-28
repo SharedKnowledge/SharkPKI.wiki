@@ -19,5 +19,7 @@ Receivers of a public key must ensure that this key belongs to the person (techn
 
 Receivers can create a certificate if they are convinced of _subjects'_ identity. Alice met Bob for instance. Bob is convinced that he really met Alice. He would take the public key, add the name Alice (and a view other parameters) and sign it. Bob becomes _issuer_ of a certificate.
 
-A certificate is a proclamation of the _issuer_: _I, the __issuer__ (e.g. Bob)_, herewith proclaim, that this public key belongs to the __subject__ (e.g. Alice)_. I sign it.
+A certificate is a proclamation of the _issuer_: 
+
+_I, the __issuer__ (Bob), herewith proclaim, that this public key belongs to the __subject__ (Alice). I sign it._
 
