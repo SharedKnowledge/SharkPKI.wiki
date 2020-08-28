@@ -60,11 +60,11 @@ Public keys are used to sign (and to encrypt) data. A certificate is one example
 
 By verifying a signature, we verify its sender. But how sure can we be? In other words: What is the probability that we are cheated? 
 
-Bob directly received a public key from Alice. In this library, he has to assume that he has not made any mistake. In that case: Bob can be sure of Alice' authorship if he can verify the signature.
+Bob directly received a public key from Alice. In this library, he has to assume to make no mistakes. Bob can be sure of Alice' authorship if he can verify the signature.
 
 Clara received Alice' public key with Bobs' certificate. Lets say, Clara estimates Bobs' _signing failure_ to 5 (= 50%). Half of Bobs' certificates are false. They contain a public key. But this key does not belong to the _subject_. Bob was cheated about _subjects'_ identity during key exchange.
 
-Clara has got a message. It is signed by Alice. Clara got Alice public key from Bob. Ironically, the situation is very clear if she *cannot* verify the signature. This message is not from Alice.
+Clara has got a message. It is signed by Alice. Clara got Alice public key from Bob. Ironically, the situation is very clear if she *cannot* verify the signature. This message is most probably not from Alice. 
 
 It becomes more complex, if Clara *can* verify the signature. She can calculate: Due to here estimation of Bobs' _signing failure_, the chance to work with a wrong public key is 50%. 
 
@@ -78,7 +78,7 @@ A more complex example. Assume:
 * We only met Alice directly. We have got some certificates: cert(A,B), cert(B,C), cert(C,D). Alice signed Bob, Bob signed Clara etc.
 * We received a signed message from David. We can verify this message.
 
-Question: How sure can we be about Davids' identity?
+Question: How sure can we be of Davids' identity?
 
 We have its public key. But we have not met him in person. We have a certificate issued by Clara, though. We assume that Clara is quite thorough but 20% of her certificates are wrong.
 
@@ -95,6 +95,13 @@ In other words: there is a 90% chance that we have got the right public key. Let
 Fortunately, we met Alice directly. We make no mistakes. The chance to have got the right public key is 100%: 1 * 0,36 = 0,36 = 36%.
 
 Answer: The _identity assurance_ is 36% = 4 in our example.
+
+### broken certificate chain - what assurance now.
+Lets assume we don't have a public key of Bob. Maybe we have no certificate from Alice (cert(A,B)) or this certificate is outdated. What now? We have a signed message. We have got the required public key. It is signed by Clara. Her key is signed by Bob. We cannot verify Bob. But hey, there are so many persons involved. This must count for something.
+
+No, it does not. It is not about friendship or rating social networks etc. It is simple calculation. We cannot verify Bobs' certificate. We have no idea of he even [TODO..]
+
+_Identity assurance_ is 0 if we have not received a public key and their is no chain of certificates that lead to 
 
 ## Rules for better assurance
 How can we improve identity assurance.
