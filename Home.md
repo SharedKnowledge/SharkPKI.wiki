@@ -107,7 +107,7 @@ We could set the _signature failure_ of each person to its minimum (1 = 10%) whi
 * 3 hops: 0,9 * 0,9 * 0,9 = 0,729 = 73% = 7
 * ...
 
-The series of number is obvious: 10,9,8,7,6 etc. We defined the best _signing failure_ to be 1 to get that effect. A minimum failure of 0 would keep users in a mistaken feeling of pure safety. 
+The numerical sequence is obvious: 10,9,8,7,6 etc. We defined the best _signing failure_ to be 1 to get that effect. A minimum failure of 0 would keep users in a mistaken feeling of pure safety (10, 10, 10, ...).
 
 There is no such thing as perfect security. That's a fact but no reason to be afraid. We have to be aware of it and work with it. Each intermediary step make assurance weaker. That's true for in the real world as well in the digital one.
 
