@@ -111,10 +111,6 @@ The series of number is obvious: 10,9,8,7,6 etc. We defined the best _signing fa
 
 There is no such thing as perfect security. That's a fact but no reason to be afraid. We have to be aware of it and work with it. Each intermediary step make assurance weaker. That's true for in the real world as well in the digital one.
 
-Be honest with yourself when estimating _signing failure_. A better number does not increase security. It would only be a delusion. Don't be afraid of uncertainty. Deal with it, embrace it. We can work with things we realize not what we hide from ourself.
+Be honest with yourself when estimating _signing failure_. A better number does not increase security. It would only be a delusion. Don't be afraid of uncertainty. Deal with it, embrace it. We can only work with things we realize not with things we hide from ourself.
 
-There is just one useful way to a better _identity assurance_: Shorten the chain. Exchange keys with as much persons as you can.
-
-
-
-
+There is only way to a better _identity assurance_: Shorten the chain. Exchange keys with as much persons as you can.
