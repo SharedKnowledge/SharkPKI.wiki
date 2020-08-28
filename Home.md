@@ -52,6 +52,69 @@ In this lib we define:
 * sf(ourself, 0). We never make mistakes. 
 * sf(!ourself, 0 <= x <= 10) _Signing failure_ of any other person than ourself can never be better than 1.
 
-There is a serious reason. We come back to it soon.
+
+The reason is explained very soon.
+
+### Identity Assurance
+Public keys are used to sign (and to encrypt) data. A certificate is one example.
+
+By verifying a signature, we verify its sender. But how sure can we be? In other words: What is the probability that we cheated? 
+
+Bob directly received a public key from Alice. In this library, he has to assume that he has not made any mistake. In that case: Bob can be sure of Alice' authorship if he can verify the signature.
+
+Clara received Alice' public key with Bobs' certificate. Lets say, Clara estimates Bobs' _signing failure_ to 5 (= 50%). Half of Bobs' certificates are false. They contain a public key. But this key does not belong to the _subject_. Bob was cheated about _subjects'_ identity during key exchange.
+
+Clara has got a message. It is signed by Alice. Clara got Alice public key from Bob. Ironically, the situation is very clear if she *cannot* verify the signature. This message is not from Alice.
+
+It becomes more complex, if Clara *can* verify the signature. She can calculate: Due to here estimation of Bobs' _signing failure_, the chance to work with a wrong public key is 50%. 
+
+What is the probability that this message is from Alice after a successful verification? 50% of course. Only half of Bobs' certificates are false. The other half is ok.
+
+_Identity Assurance_ is a probability. How sure can we be of senders' identity after a successful verification? It is a chain of keys. Here comes the formula. It is a product.
+
+A more complex example. Assume:
+* There are Alice, Bob, Clara and David
+* We have estimated their _signing failure_: sf(A, 1), sf(B,5), sf(C,2), sf(D,3).
+* We only met Alice directly. We have got some certificates: cert(A,B), cert(B,C), cert(C,D). Alice signed Bob, Bob signed Clara etc.
+* We received a signed message from David. We can verify this message.
+
+Question: How sure can we be about Davids' identity?
+
+We have its public key. But we have not met him in person. We have a certificate issued by Clara, though. We assume that Clara is quite thorough but 20% of her certificates are wrong.
+
+In other words: There is a 80% chance that we have got the right public key. 
+
+Unfortunately, we cannot verify this certificate directly. We never met Clara in person. We have a certificate issued by Bob, though. We think of Bob very highly but is is often distracted. We assume 50% of his certificates are wrong.
+
+In other words: There is a 50% chance that we have got the right public key of Clara. We assumed that we have an 80% chance that Clara signed correctly. We have a 0,5 * 0,8 = 0,4 = 40% chance that we have got the right public key.
+
+Unfortunately, we have not met Bob in person. We have a certificate issued by Alice. We assigned her the highest _signature failure_ possible (1 == 10%).
+
+In other words: there is a 90% chance that we have got the right public key. Lets calculate: 0,9 * 0,4 = 0,36 = 36% 
+
+Fortunately, we met Alice directly. We make no mistakes. The chance to have got the right public key is 100%: 1 * 0,36 = 0,36 = 36%.
+
+Answer: The _identity assurance_ is 36% = 4 in our example.
+
+## Rules for better assurance
+How can we improve identity assurance.
+
+We could set the _signature failure_ of each person to its minimum (1 = 10%) which is not a very good idea. But it illustrates an effect. 
+
+* 0 hops: _Identity assurance_ is 10 if we met the person directly.
+* 1 hop: We met a person A who met person B. _Identity assurance_ of B would be 90% = 9 on our side.
+* 2 hops: 0,9*0,9 = 0,81 = 81% = 8
+* 3 hops: 0,9*0,9*0,9 = 0,729 = 73% = 7
+* etc.
+
+The series of number is obvious: 10,9,8,7,6 etc. We defined the best _signing failure_ to be 1 to get that effect. A minimum failure of 0 would keep users in a mistaken feeling of pure safety. 
+
+There is no such thing as perfect security. That's a fact but reason panic or something. We have to be aware of it and work with it. Each intermediary step make assurance weaker.
+
+Be honest with yourself when estimating _signing failure_. A better number does not increase security. It fakes a wrong feeling. Don' be afraid of uncertainty. Deal with it, embrace it. We can work with things we realize not what we hide from ourself.
+
+There is just one useful way to a better _identity assurance_: Shorten the chain. Exchange keys with as much persons as you can.
+
+
 
 
