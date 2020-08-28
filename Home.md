@@ -17,9 +17,11 @@ Attackers try to impersonate others. An attacker, lets call him Mallory, would a
 
 Receivers of a public key must ensure that this key belongs to the person (technical term: _subject_). Mallory will always try to trick others. He is to blame. But receives are even more to blame if they neglect to perform a reasonable checking. Bob should look at Mallory, ask for an ID or something like that and realize that he is not Alice.
 
+## Signing
 Receivers can create a certificate if they are convinced of _subjects'_ identity. Alice met Bob for instance. Bob is convinced that he really met Alice. He would take the public key, add the name Alice (and a view other parameters) and sign it. Bob becomes _issuer_ of a certificate.
 
 A certificate is a proclamation of the _issuer_: 
 
 _I, the __issuer__ (Bob), herewith proclaim, that this public key belongs to the __subject__ (Alice). I sign it._
 
+A certificate contains at least: Subject (name, id or both), issuer (name, id or both), subjects' public key. There is usually a valid since and until timestamp.
