@@ -97,7 +97,7 @@ Unfortunately, we have not met Bob in person. We have a certificate issued by Al
 
 In other words: there is a 90% chance that we have got the right public key of Bob. Lets calculate: 0,9 * 0,4 = 0,36 = 36%. We have a 36% chance so far that we have got Davids' right public key. Fortunately, we met Alice directly. We make no mistakes. Identity assurance is not getting worse. Let's calculate: 1 * 0,36 = 0,36 = 36%.
 
-Answer: The _identity assurance_ is 36% = 4 in our example.
+Answer: Our _identity assurance_ of David is 36% = 4 in our example.
 
 ### broken certificate chain - what assurance now.
 Lets assume we don't have a public key of Bob. Maybe we have no certificate from Alice (cert(A,B)) or this certificate is outdated. What now? We have a signed message. We have got the required public key. It is signed by Clara. Her key is signed by Bob. We cannot verify Bob. But hey, there are so many persons involved. This must count for something.
