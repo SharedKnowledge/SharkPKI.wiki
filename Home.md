@@ -91,13 +91,11 @@ In other words: There is a 80% chance that we have got the right public key.
 
 Unfortunately, we cannot verify this certificate directly. We never met Clara in person. We have a certificate issued by Bob, though. We think of Bob very highly but is is often distracted. We assume 50% of his certificates are wrong.
 
-In other words: There is a 50% chance that we have got the right public key of Clara. We assumed that we have an 80% chance that Clara signed correctly. We have a 0,5 * 0,8 = 0,4 = 40% chance that we have got the right public key.
+In other words: There is a 50% chance that we have got the right public key of Clara. We assumed that we have an 80% chance that Clara signed Davids' certificate correctly. We have a 0,5 * 0,8 = 0,4 = 40% chance that we have got the right public key of David.
 
 Unfortunately, we have not met Bob in person. We have a certificate issued by Alice. We assigned her the highest _signature failure_ possible (1 == 10%).
 
-In other words: there is a 90% chance that we have got the right public key. Lets calculate: 0,9 * 0,4 = 0,36 = 36% 
-
-Fortunately, we met Alice directly. We make no mistakes. The chance to have got the right public key is 100%: 1 * 0,36 = 0,36 = 36%.
+In other words: there is a 90% chance that we have got the right public key of Bob. Lets calculate: 0,9 * 0,4 = 0,36 = 36%. We have a 36% chance so far that we have got Davids' right public key. Fortunately, we met Alice directly. We make no mistakes. Identity assurance is not getting worse. Let's calculate: 1 * 0,36 = 0,36 = 36%.
 
 Answer: The _identity assurance_ is 36% = 4 in our example.
 
