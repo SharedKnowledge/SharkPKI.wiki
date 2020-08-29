@@ -54,8 +54,8 @@ The _signing failure_ estimation is not a measure of friendship but of thoroughn
 Lets use this abbreviation: **sf(B,5) - signing failure of B is estimated 5 (== 50%)**
 
 In this lib we define:
-* sf(ourself, 0). We never make mistakes. 
-* sf(!ourself, 1 <= x <= 10) _Signing failure_ of any other person than ourself can never be better than 1.
+* sf(yourself, 0). We never make mistakes. 
+* sf(!yourself, 1 <= x <= 10) _Signing failure_ of any other person than ourself can never be better than 1.
 
 
 The reason is explained very soon.
