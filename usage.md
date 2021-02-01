@@ -1,5 +1,6 @@
 * [Setup Component](#asapcertificateexchange-shark-component)
 * [Access certificates](#access-certificates)
+* [Certificate creation](#certificate-creation)
 
 # ASAPCertificateExchange Shark Component
 This library follows the [component concept of Shark](https://github.com/SharedKnowledge/ASAPJava/wiki/SharkComponent).
@@ -45,3 +46,5 @@ Collection<ASAPCertificate> collectionOfCerts = aliceComponent.getCertificatesBy
 collectionOfCerts = aliceComponent.getCertificatesBySubject(ALICE_ID);
 
 ```
+
+# Certificate creation
