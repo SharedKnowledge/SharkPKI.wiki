@@ -75,11 +75,17 @@ class CredentialListenerExample implements SharkCredentialReceivedListener {
     @Override
     public void credentialReceived(CredentialMessage credentialMessage) {
         ...
-        // here must be very code that make absolutely sure that the other peer is really what their claims to be
+        /* here must be very code that make absolutely sure that the 
+           other peer is really what their claims to be.
+        */
 
-        // if you are convince - create a certificate
+        // you are convince - create a certificate
         this.sharkCertificateComponent.acceptAndSignCredential(credentialMessage);
         ...
     }
 }
 ```
+That's it. A new certificate is created and signed with your Shark peer. It is immediately transmitted to all peer to which a connection is established. This certificate is also transmitted to any peer during an encounter as long as it is valid.
+
+## Certificate management
+[TODO]
