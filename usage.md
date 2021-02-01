@@ -1,4 +1,5 @@
-[Setup](./asapcertificateexchange-shark-component)
+* [Setup Component](#asapcertificateexchange-shark-component)
+* [Access certificates](#access-certificates)
 
 # ASAPCertificateExchange Shark Component
 This library follows the [component concept of Shark](https://github.com/SharedKnowledge/ASAPJava/wiki/SharkComponent).
@@ -27,3 +28,5 @@ aliceSharkPeer.start();
 
 We are going to discuss the component interface in some more details.
 
+# Access certificates
+Our undertanding of a certificate is explained in chapter [concepts](./Concepts)
