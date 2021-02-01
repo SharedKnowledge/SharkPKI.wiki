@@ -7,7 +7,7 @@ byte[] message = "From Alice and signed".getBytes();
 // alice peer (component) creates the signatur
 byte[] signature = ASAPCryptoAlgorithms.sign(message, aliceComponent);
 ```
-Signed data and data should be transmitted together. Now, any other peer could read Alice' greatings and anybody with her public key could verify her authorship.
+Signed data and data should be transmitted together. Now, any other peer could read Alice' greetings and anybody with her public key could verify her authorship.
 
 ```java
 boolean verified = ASAPCryptoAlgorithms.verify(message, signedMessage, ALICE_ID, bobComponent);
