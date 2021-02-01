@@ -85,7 +85,7 @@ class CredentialListenerExample implements SharkCredentialReceivedListener {
     }
 }
 ```
-That's it. A new certificate is created and signed with your Shark peer. It is immediately transmitted to all peer to which a connection is established. This certificate is also transmitted to any peer during an encounter as long as it is valid.
+That's it. A new certificate is created and signed with your Shark peer. It is immediately transmitted to all peer to which a connection is established. Now, at least one peer (issuer), most probably two peers (issuer and subject) have got a new certificate. This certificate is provided to any peer during an encounter. Certificates are automatically removed when they become invalid (default: one year).
 
 ## Certificate management
 [TODO]
