@@ -48,3 +48,15 @@ collectionOfCerts = aliceComponent.getCertificatesBySubject(ALICE_ID);
 ```
 
 # Certificate creation
+Creating a certificate is a (very delicate process)[./Home#identity-assurance-and-signing-failure]. A subject gives its public key and its id (and name) to another peer. We call it a [credential message](http://sharksystem.net/asap/javadocASAPCertificates/net/sharksystem/asap/persons/CredentialMessage.html).
+
+The receiving peer can create a create a certificate. It is hardly possible to overestimate the importance of accurateness in this process. It is in your hands!
+
+This library helps to create and send credential messages. Use this code:
+
+```java
+// send credential message whenever a new peer is encountered - would not sign one (there is no listener)
+aliceComponent.setBehaviour(SharkCertificateComponent.SEND_CREDENTIAL_FIRST_ENCOUNTER, true);
+```
+
+This code tells the component to send a credential message to any peer we have not met yet. It is a good idea to switch this behaviour on. It is off per default, though.
