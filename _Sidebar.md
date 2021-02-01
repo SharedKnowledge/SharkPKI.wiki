@@ -1,5 +1,5 @@
 # Concept
 * [A bit more than PGP](./Home)
-# CertificateSharkComponent
+# Certificate Shark Component
 * [Javadoc](http://sharksystem.net/asap/javadocASAPCertificates/)
 * [Find, create and exchange certificates](./usage)
