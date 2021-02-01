@@ -1,4 +1,4 @@
-(Javadoc)[http://sharksystem.net/asap/javadocASAPCertificates/]
+[Javadoc](http://sharksystem.net/asap/javadocASAPCertificates/)
 # Concept
 [Little more than PGP](./Home)
 # As Shark Component
