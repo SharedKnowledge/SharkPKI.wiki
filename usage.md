@@ -29,4 +29,19 @@ aliceSharkPeer.start();
 We are going to discuss the component interface in some more details.
 
 # Access certificates
-Our undertanding of a certificate is explained in chapter [concepts](./Concepts)
+Our understanding of a certificate is explained in chapter [concepts](./Home). This library stores and exchanges [ASAP certificates](http://sharksystem.net/asap/javadocASAPCertificates/index.html?net/sharksystem/SharkCertificateComponent.html). A certificate is issued by a peer (more precisely: by a person owing this hardware / software combination). This issuer claims that a public key belongs to another peer (subject). There are getter-methods for all those parts. Peers can have a name beside their id. Have a look in the [javadoc](http://sharksystem.net/asap/javadocASAPCertificates/index.html?net/sharksystem/SharkCertificateComponent.html).
+
+This library allows looking for a specific isser/subject combination. It also allows to find all certificates issued by or for a peer.
+Assumed, that Bob has signed (issued) a certificate for Alice. Alice would be _subject_ and Bob _issuer. All methods below would produce the same certificate:
+
+```java
+// get specific certificate issued by Bob fpr Alice
+ASAPCertificate oneCertificate = aliceComponent.getCertificateByIssuerAndSubject(BOB_ID, ALICE_ID);
+
+// get all certificates issued by Bob
+Collection<ASAPCertificate> collectionOfCerts = aliceComponent.getCertificatesByIssuer(BOB_ID);
+
+// get all certificates issued for Alice
+collectionOfCerts = aliceComponent.getCertificatesBySubject(ALICE_ID);
+
+```
