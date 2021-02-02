@@ -13,3 +13,8 @@ Signed data and data should be transmitted together. Now, any other peer could r
 boolean verified = ASAPCryptoAlgorithms.verify(message, signedMessage, ALICE_ID, bobComponent);
 ```
 Any peer (Bob in this examples) can verify. Verification would fail if a) Bob has not got a certificate from Alice or b) Alice has not signed the message with the corresponding private key.
+
+## Examples
+* [Crypto examples in ASAPJava](https://github.com/SharedKnowledge/ASAPJava/blob/master/test/net/sharksystem/asap/crypto/CryptoUsage.java)
+* [Crypto examples in this library](https://github.com/SharedKnowledge/ASAPCertificateExchange/blob/master/test/net/sharksystem/SharkComponentUsageTests.java). They are nearly the same. The only difference is the keystore. ASAPJava offers just a very rudimentary implementation. This library is a full PKI.
+
