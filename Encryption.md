@@ -46,3 +46,6 @@ ASAPCryptoAlgorithms.EncryptedMessagePackage receivedEncryptedPackage =
 byte[] receivedMessageBytes = 
     ASAPCryptoAlgorithms.decryptContentFromEncryptedMessagePackage(receivedEncryptedPackage, bobComponent);
 ```
+## Examples
+* [Crypto examples in ASAPJava](https://github.com/SharedKnowledge/ASAPJava/blob/master/test/net/sharksystem/asap/crypto/CryptoUsage.java)
+* [Crypto examples in this library](https://github.com/SharedKnowledge/ASAPCertificateExchange/blob/master/test/net/sharksystem/SharkComponentUsageTests.java). They are nearly the same. The only difference is the keystore. ASAPJava offers just a very rudimentary implementation. This library is a full PKI.
