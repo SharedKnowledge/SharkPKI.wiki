@@ -15,7 +15,7 @@ E2E encryption allows routing message even with less or not trustworthy peers. T
 
 There are a few systems dealing with this problem: ASAP is one beside e.g. the TOR network. ASAP can be used to setup a network of trusted peers by [defining trustworthy recipients](https://github.com/SharedKnowledge/ASAPJava/wiki/Implement-an-ASAP-application#asap-peer). ASAP can be configured to perform not only Point-to-point encryption but also to avoid routing messages over unknown peers at all.
 
-It requires some management effort but it would finally lead to system with E2E encryption but also well-known peers. There would not be an unknown element any longer in the system. There is hardly a more secure messaging system thinkable - beside quantum encryption. That is not topic of this chapter but end-to-end-security is.
+It requires some management effort but it would finally lead to system with E2E encryption but also well-known peers. There would not be any unknown element any longer in the system. Any information leak could be detected - as long of course - the security systems is not corrupted. There is hardly a more secure messaging system thinkable - beside quantum encryption. That is not topic of this chapter but end-to-end-security is.
 
 ## sender encrypts
 Alice wants to encrypt a message in that way. Her peer requires just a single line of code.
