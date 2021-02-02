@@ -9,7 +9,7 @@ Fortunately, there is useful combination of both. A sender creates a symmetric k
 We call it [EncryptedMessagePackage](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/crypto/ASAPCryptoAlgorithms.EncryptedMessagePackage.html)
 
 # End-to-End encryption (and trusted peers)
-ASAP supports E2E encryption: Sender can encrypt messages in a way that only recipients can decrypt those messages. Code examples follow a few lines below. 
+That is E2E encryption: Sender can encrypt messages in a way that only recipients can decrypt those messages. Code examples follow a few lines below. 
 
 E2E encryption allows routing message even with less or not trustworthy peers. That is state of the art in Internet security. One point has to be stressed. The first router is aware of both: sender and recipient of a message. Those meta information are usually sufficient to make what we call social network analysis: Not the actual content but the fact the certain people communicate is exploited.
 
@@ -25,14 +25,24 @@ Always assumed that the security systems is not corrupted. There is hardly a mor
 ## sender encrypts
 Alice wants to encrypt a message in that way. Her peer requires just a single line of code.
 ```java
+String messageString = "From Alice, encrypted for Bob";
+// produce bytes
+byte[] messageBytes = messageString.getBytes();
+// produce encryption package
 byte[] encryptedMessagePackage = 
-    ASAPCryptoAlgorithms.produceEncryptedMessagePackage(message, BOB_NAME, aliceComponent);
+    ASAPCryptoAlgorithms.produceEncryptedMessagePackage(messageBytes, BOB_NAME, aliceComponent);
 ```
-There is no way to encrypt a message without recipients public key. This method call fails if Alice has not yet received Bobs' certificate which includes its public key.
+There is no way to encrypt a message without recipients public key. This method call fails if Alice has not yet received Bobs' certificate which includes its public key. This encrypted message can only be encrypted by the recipient, the owner of the fitting private key.
 
 ## receiver decrypts
-
+Any recipient can try to decrypt such an encrypted package but only the receiver (owner of the fitting private key) will succeed.
 
 ```java
-[TODO]
+// receiver creates package from byte[] - will fail if we are not recipient
+ASAPCryptoAlgorithms.EncryptedMessagePackage receivedEncryptedPackage =
+    ASAPCryptoAlgorithms.parseEncryptedMessagePackage(encryptedMessagePackage);
+
+// decrypt message
+byte[] receivedMessageBytes = 
+    ASAPCryptoAlgorithms.decryptContentFromEncryptedMessagePackage(receivedEncryptedPackage, bobComponent);
 ```
