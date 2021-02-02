@@ -8,12 +8,23 @@ Fortunately, there is useful combination of both. A sender creates a symmetric k
 
 We call it [EncryptedMessagePackage](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/crypto/ASAPCryptoAlgorithms.EncryptedMessagePackage.html)
 
+# End-to-End encryption
+ASAP supports E2E encryption: Sender can encrypt messages in a way that only recipients can decrypt those messages. Code examples follow a few lines below. 
+
+E2E encryption allows routing message even with less or not trustworthy peers. That is state of the art in Internet security. One point has to be stressed. The first router is aware of both: sender and recipient of a message. Those meta information are usually sufficient to make what we call social network analysis: Not the actual content but the fact the certain people communicate is exploited.
+
+There are a few systems dealing with this problem: ASAP is one beside e.g. the TOR network. ASAP can even be used to setup a network of trusted peers by defining trustworthy [recipients](https://github.com/SharedKnowledge/ASAPJava/wiki/Implement-an-ASAP-application#asap-peer). It requires some management but it would finally lead to system with E2E encryption but also well-known peers. There would not be an unknown element any longer in the system. That is not topic of this chapter but end-to-end-security.
+
+## sender encrypts
 Alice wants to encrypt a message in that way. Her peer requires just a single line of code.
 ```java
 byte[] encryptedMessagePackage = 
     ASAPCryptoAlgorithms.produceEncryptedMessagePackage(message, BOB_NAME, aliceComponent);
 ```
-This call fails of their is no certificate (no public key) for Bob. This message can only be decrypted from Bob. In other words, it can be sent with a network of independent peers until it reaches it recipient.
+There is no way to encrypt a message without recipients public key. This method call fails if Alice has not yet received Bobs' certificate which includes its public key.
+
+## receiver decrypts
+
 
 ```java
 [TODO]
