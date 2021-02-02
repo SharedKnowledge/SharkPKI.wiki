@@ -44,7 +44,7 @@ ASAPCryptoAlgorithms.EncryptedMessagePackage receivedEncryptedPackage =
 
 // decrypt message
 byte[] receivedMessageBytes = 
-    ASAPCryptoAlgorithms.decryptContentFromEncryptedMessagePackage(receivedEncryptedPackage, bobComponent);
+    ASAPCryptoAlgorithms.decryptPackage(receivedEncryptedPackage, bobComponent);
 ```
 ## Examples
 * [Crypto examples in ASAPJava](https://github.com/SharedKnowledge/ASAPJava/blob/master/test/net/sharksystem/asap/crypto/CryptoUsage.java)
