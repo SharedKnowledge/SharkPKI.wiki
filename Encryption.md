@@ -4,7 +4,7 @@ Encryption algorithms can be categorized in two classes: Symmetric and asymmetri
 
 Asymmetric algorithms work with two keys: The public key is used for encryption, the private key for decryption. Public key dissemination is made by means of a PKI. Luckily, this library is a PKI. Unfortunately, those algorithms are very slowly and produce a quite large result.
 
-Fortunately, there is useful combination of both. A sender creates a symmetric key (sometime called _session key_). This session key is used to encrypt the message. The session key itself is encrypted with receivers’ public key. All parts have to be transmitted to a recipient: 1) encrypted message, 2) encrypted session key, 3) recipient id.
+Fortunately, there is useful combination of both. A sender creates a symmetric key (often called _session key_). We encrypt our messages with the session key. The session key itself is encrypted with receivers’ public key. All parts have to be transmitted to a recipient: 1) encrypted message, 2) encrypted session key, 3) recipient id.
 
 We call it [EncryptedMessagePackage](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/crypto/ASAPCryptoAlgorithms.EncryptedMessagePackage.html)
 
