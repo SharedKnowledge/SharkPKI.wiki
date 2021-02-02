@@ -13,7 +13,9 @@ ASAP supports E2E encryption: Sender can encrypt messages in a way that only rec
 
 E2E encryption allows routing message even with less or not trustworthy peers. That is state of the art in Internet security. One point has to be stressed. The first router is aware of both: sender and recipient of a message. Those meta information are usually sufficient to make what we call social network analysis: Not the actual content but the fact the certain people communicate is exploited.
 
-There are a few systems dealing with this problem: ASAP is one beside e.g. the TOR network. ASAP can even be used to setup a network of trusted peers by defining trustworthy [recipients](https://github.com/SharedKnowledge/ASAPJava/wiki/Implement-an-ASAP-application#asap-peer). It requires some management but it would finally lead to system with E2E encryption but also well-known peers. There would not be an unknown element any longer in the system. That is not topic of this chapter but end-to-end-security.
+There are a few systems dealing with this problem: ASAP is one beside e.g. the TOR network. ASAP can be used to setup a network of trusted peers by [defining trustworthy recipients](https://github.com/SharedKnowledge/ASAPJava/wiki/Implement-an-ASAP-application#asap-peer). ASAP can be configured to perform not only Point-to-point encryption but also to avoid routing messages over unknown peers at all.
+
+It requires some management effort but it would finally lead to system with E2E encryption but also well-known peers. There would not be an unknown element any longer in the system. There is hardly a more secure messaging system thinkable - beside quantum encryption. That is not topic of this chapter but end-to-end-security is.
 
 ## sender encrypts
 Alice wants to encrypt a message in that way. Her peer requires just a single line of code.
