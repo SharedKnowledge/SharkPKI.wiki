@@ -22,6 +22,7 @@ It requires some management effort but it would finally lead to system with E2E 
 
 Always assumed that the security systems is not corrupted. There is hardly a more secure messaging system thinkable - beside quantum encryption. That is not topic of this chapter but end-to-end-security is.
 
+(code how to set up aliceComponent and bobComponent is [here](./usage))
 ## sender encrypts
 Alice wants to encrypt a message in that way. Her peer requires just a single line of code.
 ```java
