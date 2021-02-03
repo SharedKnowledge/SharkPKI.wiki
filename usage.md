@@ -55,7 +55,7 @@ The receiving peer can create a create a certificate. It is hardly possible to o
 This library helps to create and send credential messages. Use this code:
 
 ```java
-// send credential message whenever a new peer is encountered - would not sign one (there is no listener)
+// send credential message whenever a new peer is encountered
 aliceComponent.setBehaviour(SharkCertificateComponent.SEND_CREDENTIAL_FIRST_ENCOUNTER, true);
 ```
 
