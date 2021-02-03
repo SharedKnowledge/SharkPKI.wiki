@@ -102,7 +102,7 @@ Answer: Our _identity assurance_ of David is 36% = 4 in our example.
 ### broken certificate chain - what assurance now.
 Lets assume we don't have a public key of Bob. Maybe we have no certificate from Alice (cert(A,B)) or this certificate is outdated. What now? We have a signed message. We have got the required public key. It is signed by Clara. Her key is signed by Bob. We cannot verify Bob. But hey, there are so many persons involved. This must count for something.
 
-No, it does not. It is not about social relations. It is a simple calculation. We cannot verify Bobs' certificate. We have no idea if there even is  a real person behind this public key. The whole Bob, Clara, David chain can be a ploy. (Does this situation reminds you on a certificate authority you never met which put some keys on your phone or computer anyway? Stricking similarities.).
+No, it does not. It is not about social relations. It is a simple calculation. We cannot verify Bobs' certificate. We have no idea if there even is  a real person behind this public key. The whole Bob, Clara, David chain can be a ploy. (Does this situation reminds you on a certificate authority you never met which put some keys on your phone or computer anyway? Striking similarities.).
 
 If you know those people, meet them and exchange keys.
 
