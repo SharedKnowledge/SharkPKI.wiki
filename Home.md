@@ -40,7 +40,7 @@ exchange their new keys.
 
 
 ## Identity Assurance and Signing Failure
-Singing a public key is a very critical moment in each PKI. An _issuer_ must ensure that s/he is not fouled by an attacker. There is always a probability to sign the wrong _subject_, though.
+Signing a public key is a very critical moment in each PKI. An _issuer_ must ensure that s/he is not fouled by an attacker. There is always a probability to sign the wrong _subject_, though.
 
 ### Signing Failure
 We use the term _signing failure_ for this probability. Probabilities range from 0% (never happens) to 100% (always happens). We shorten the numbers and use integer values from 0 (= 0% never makes any mistake) to 10 (= 100% is always cheated).
