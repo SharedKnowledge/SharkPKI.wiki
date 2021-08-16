@@ -3,5 +3,4 @@
 # Certificate Shark Component
 * [Javadoc](http://sharksystem.net/asap/javadocASAPCertificates/)
 * [Find, create and exchange certificates](./usage)
-* [sign / verify](./SignVerify)
-* [encrypt / decrypt](./Encryption)
+* [using certificates: encrypt/signing](https://github.com/SharedKnowledge/ASAPJava/wiki/Cryptography)
