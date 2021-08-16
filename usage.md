@@ -62,7 +62,7 @@ aliceComponent.setBehaviour(SharkCertificateComponent.SEND_CREDENTIAL_FIRST_ENCO
 This code tells the component to send a credential message to any peer we have not met yet. It is a good idea to switch this behaviour on. It is off per default, though.
 
 ## Issue a certificate
-Peers can receive those credential messages by implementing a listener, the [SharkCredentialReceivedListener](http://sharksystem.net/asap/javadocASAPCertificates/net/sharksystem/SharkCredentialReceivedListener.html).
+Peers can receive credential messages by implementing a listener, the [SharkCredentialReceivedListener](http://sharksystem.net/asap/javadocASAPCertificates/net/sharksystem/SharkCredentialReceivedListener.html).
 
 ```java
 class CredentialListenerExample implements SharkCredentialReceivedListener {
