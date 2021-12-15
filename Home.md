@@ -8,6 +8,8 @@ The concept is very close to PGP but easier to integrate into an ASAP environmen
 * exchange certificate in a pure decentralized system
 * calculate a probability of correctness of a certificate
 
+There is a [32' video explaining the concept of that component](https://mediathek.htw-berlin.de/video/SharkComponent-PKI-engl/05e1f83d9288bd6563d39f0d51299509).
+
 # Certificates
 The very core of each certificate is a public key of a user, lets say A(lice). A public key can be used by others to a) encrypt data to be sent to the user and b) to verify a digital signature.
 
