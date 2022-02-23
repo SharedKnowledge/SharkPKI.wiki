@@ -36,7 +36,7 @@ This library allows looking for a specific isser/subject combination. It also al
 Assumed, that Bob has signed (issued) a certificate for Alice. Alice would be _subject_ and Bob _issuer. All methods below would produce the same certificate:
 
 ```java
-// get specific certificate issued by Bob fpr Alice
+// get specific certificate issued by Bob for Alice
 ASAPCertificate oneCertificate = aliceComponent.getCertificateByIssuerAndSubject(BOB_ID, ALICE_ID);
 
 // get all certificates issued by Bob
