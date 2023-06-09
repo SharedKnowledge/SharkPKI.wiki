@@ -78,7 +78,7 @@ aliceComponent.sendOnlineCredentialMessage();
 ```
 A credential message is sent to all peers which are connected in that moment.
 
-## Step 2 - receive credential messages
+## step 2 - receive credential messages
 We have to implement a few lines of code to receive credential messages. The following lines are copied from a [test scenario](https://github.com/SharedKnowledge/SharkPKI/blob/master/test/net/sharksystem/pki/SharkComponentUsageTests.java)
 
 ```java
@@ -118,7 +118,7 @@ We need to make it crystal clear to our users that they have to take this part s
 
 3. Finally, our users make a decision: accept or deny.
 
-## Issue a certificate
+## step 4: Issue a certificate
 Actually creating a certificate is a single line of code; we add that line to our listener example:
 
 ```java
