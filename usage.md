@@ -3,7 +3,7 @@
 * [Certificate creation](#certificate-creation)
 
 # ASAPCertificateExchange Shark Component
-This library follows the [component concept of Shark](https://github.com/SharedKnowledge/ASAPJava/wiki/SharkComponent).
+This library follows the [Shark component concept](https://github.com/SharedKnowledge/SharkPeer/wiki).
 
 [SharkCertificateComponent (javadoc)](http://sharksystem.net/asap/javadocASAPCertificates/net/sharksystem/SharkCertificateComponent.html) is the component interface. Have also a look in the [source code](https://github.com/SharedKnowledge/ASAPCertificateExchange/blob/master/src/net/sharksystem/SharkCertificateComponent.java). (Example code)[https://github.com/SharedKnowledge/ASAPCertificateExchange/blob/master/test/net/sharksystem/SharkComponentUsageTests.java] comes with the source code.
 
