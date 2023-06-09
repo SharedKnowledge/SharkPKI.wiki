@@ -53,44 +53,93 @@ Your applications do not necessarily create certificates even if they include th
 In that case, the PKI component would still disseminate certificates during an peer encounter. It capability to issue certificates would not be used, though. You can ignore the following sections.
 
 # Certificate creation
-Creating a certificate is a [very crucial process](./Home#identity-assurance-and-signing-failure). A subject gives its public key and its id (and name) to another peer. We call it a [credential message](http://sharksystem.net/asap/javadocASAPCertificates/net/sharksystem/asap/persons/CredentialMessage.html).
+Certificate creation does not require a lot of code. It is not even a very complex algorithm. Even more, our PKI components provides all required methods to create and verify certificates. 
 
-The receiving peer can create a create a certificate. It is hardly possible to overestimate the importance of accurateness in this process. It is in your hands!
+Nevertheless, is must be implement with great care. Lets go into details.
 
-This library helps to create and send credential messages. Use this code:
+A certificate is a statement. A person, not a machine of any kind, certifies that a given public key belongs to another person or device. Shark assumes a highly dynamic mobile environment. Applications developers can decide to offer a function that their user can certify each other. That would support the very idea of Shark - being a fully decentralized mobile P2P platform. You are strongly encouraged to allow users issuing certificates for each other. 
+
+Creating a certificates is performed in a few steps.
+
+## step 1 - send a credential message
+A peer (let's call it Alice) sends must send at least its id and its subject to to another peer (let's call it Bob). We call this data structure a [CredentialMessage](http://sharksystem.net/asap/javadocASAPCertificates/net/sharksystem/pki/CredentialMessage.html). Alice wants Bob to certify their data by sending their information.
+
+Peers send such a credential message during their first encounter. This behaviour can be switch off and on (default is on):
 
 ```java
-// send credential message whenever a new peer is encountered
-aliceComponent.setBehaviour(SharkCertificateComponent.SEND_CREDENTIAL_FIRST_ENCOUNTER, true);
+// switch on: Peer Alice sends a credential message during each first encounter
+aliceComponent.setBehaviour(BEHAVIOUR_SEND_CREDENTIAL_FIRST_ENCOUNTER, true);
 ```
-
-This code tells the component to send a credential message to any peer we have not met yet. It is a good idea to switch this behaviour on. It is off per default, though.
-
-## Issue a certificate
-Peers can receive credential messages by implementing a listener, the [SharkCredentialReceivedListener](http://sharksystem.net/asap/javadocASAPCertificates/net/sharksystem/SharkCredentialReceivedListener.html).
+Nevertheless, developers can force the PKI component to send a credential message anyway.
 
 ```java
-class CredentialListenerExample implements SharkCredentialReceivedListener {
-    private final SharkCertificateComponent sharkCertificateComponent;
+// switch on: Peer Alice sends a credential message during each first encounter
+aliceComponent.sendOnlineCredentialMessage();
+```
+A credential message is sent to all peers which are connected in that moment.
 
-    public CredentialListenerExample(SharkCertificateComponent sharkCertificateComponent) {
-        this.sharkCertificateComponent = sharkCertificateComponent;
+## Step 2 - receive credential messages
+We have to implement a few lines of code to receive credential messages. The following lines are copied from a [test scenario](https://github.com/SharedKnowledge/SharkPKI/blob/master/test/net/sharksystem/pki/SharkComponentUsageTests.java)
+
+```java
+private class CredentialListenerExample implements SharkCredentialReceivedListener {
+    private SharkPKIComponent sharkPKIComponent;
+    public CredentialListenerExample(SharkPKIComponent sharkPKIComponent) {
+        this.sharkPKIComponent = sharkPKIComponent;
     }
 
-    @Override
     public void credentialReceived(CredentialMessage credentialMessage) {
-        ...
-        /* here must be very code that make absolutely sure that the 
-           other peer is really what their claims to be.
-        */
-
-        // you are convince - create a certificate
-        this.sharkCertificateComponent.acceptAndSignCredential(credentialMessage);
-        ...
+        Log.writeLog(this, "credentialReceived called");
+        // TODO - let user decide what to do - create certificate or not
     }
 }
 ```
-That's it. A new certificate is created and signed with your Shark peer. It is immediately transmitted to all peer to which a connection is established. Now, at least one peer (issuer), most probably two peers (issuer and subject) have got a new certificate. This certificate is provided to any peer during an encounter. Certificates are automatically removed when they become invalid (default: one year).
+
+We need to implement a class which instance will handle incomming credential messages. This example does nothing but writing a log that a message was received. That's not sufficient but a template. This template suggest a constructor requiring a reference to our PKI component. That's necessary in most cases - we will see a few lines later.
+
+An instance needs to be created and linked with our PKI component.
+
+```java
+SharkCredentialReceivedListener aliceCMListener = new CredentialListenerExample(aliceComponent);
+aliceComponent.setSharkCredentialReceivedListener(aliceCMListener);
+```
+
+Now, ```credentialReceived()``` of ```aliceCMListener``` is called whenever a credential messages is received by peer Alice. What to do with that message?
+
+## step 3: Ensure identity
+That is the most critical part. Unfortunately, we cannot provide any help by implementing that behaviour. The implementation of that process will decide whether your application is considered to be safe or not.
+
+What has to be done: 
+
+1. Credential message content is to be presented to applications user.
+2. Our application user must must ensure if the other person is actually really who s/he claims to be. This can be done by presenting an ID when we issue certificates for persons.
+
+We need to make it crystal clear to our users that they have to take this part seriously. We all know what difficult task it is to make our users to focus. Anyway, we have to do implement that miracle in some way. (More [background](./Home#identity-assurance-and-signing-failure))
+
+3. Finally, our users make a decision: accept or deny.
+
+## Issue a certificate
+Actually creating a certificate is a single line of code; we add that line to our listener example:
+
+```java
+private class CredentialListenerExample implements SharkCredentialReceivedListener {
+    private SharkPKIComponent sharkPKIComponent;
+    public CredentialListenerExample(SharkPKIComponent sharkPKIComponent) {
+        this.sharkPKIComponent = sharkPKIComponent;
+    }
+
+    public void credentialReceived(CredentialMessage credentialMessage) {
+        Log.writeLog(this, "credentialReceived called");
+        // here is your code that nudges your users to check others peer identity.
+        
+        // create certificate
+        this.sharkPKIComponent.acceptAndSignCredential(credentialMessage);
+    }
+}
+```
+That's it. A new certificate is created and signed with your Shark peer. It is immediately transmitted to all peer to which a connection is established. It is also transmitted during upcomming encounters.
+
+Certificates are automatically removed when they become invalid (default: one year).
 
 ## Certificate management
 [TODO]
