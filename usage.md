@@ -46,8 +46,11 @@ Collection<ASAPCertificate> collectionOfCerts = aliceComponent.getCertificatesBy
 
 // get all certificates issued for Alice
 collectionOfCerts = aliceComponent.getCertificatesBySubject(ALICE_ID);
-
 ```
+
+Your applications do not necessarily create certificates even if they include this PKI component. Those applications would expect that another component (which is part of this application or not) already provided certificates. Can be a good assumption. 
+
+In that case, the PKI component would still disseminate certificates during an peer encounter. It capability to issue certificates would not be used, though. You can ignore the following sections.
 
 # Certificate creation
 Creating a certificate is a [very crucial process](./Home#identity-assurance-and-signing-failure). A subject gives its public key and its id (and name) to another peer. We call it a [credential message](http://sharksystem.net/asap/javadocASAPCertificates/net/sharksystem/asap/persons/CredentialMessage.html).
