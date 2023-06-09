@@ -5,20 +5,22 @@
 # ASAPCertificateExchange Shark Component
 This library follows the [Shark component concept](https://github.com/SharedKnowledge/SharkPeer/wiki).
 
-[SharkCertificateComponent (javadoc)](http://sharksystem.net/asap/javadocASAPCertificates/net/sharksystem/SharkCertificateComponent.html) is the component interface. Have also a look in the [source code](https://github.com/SharedKnowledge/ASAPCertificateExchange/blob/master/src/net/sharksystem/SharkCertificateComponent.java). (Example code)[https://github.com/SharedKnowledge/ASAPCertificateExchange/blob/master/test/net/sharksystem/SharkComponentUsageTests.java] comes with the source code.
+Have a look at the javadoc of our component interface: [SharkPKIComponent](http://sharksystem.net/asap/javadocASAPCertificates/net/sharksystem/pki/SharkPKIComponent.html). Sourcecode is in the pki package: [SharkPKIComponent](https://github.com/SharedKnowledge/SharkPKI/blob/master/src/net/sharksystem/pki/SharkPKIComponent.java)
 
-This library exchanges certificates during an ASAP peer encounter. This feature is available as soon as you have made this component part of your application. Here is an example (taken from the (example code)[https://github.com/SharedKnowledge/ASAPCertificateExchange/blob/master/test/net/sharksystem/SharkComponentUsageTests.java]):
+More helpful is our [UsageTest](https://github.com/SharedKnowledge/SharkPKI/blob/master/test/net/sharksystem/pki/SharkComponentUsageTests.java) that illustrates how to set up the component and call a view methods.
+
+This library exchanges certificates during an ASAP peer encounter. This feature is available as soon as you have made this component part of your application. 
 
 ```java
 SharkPeer aliceSharkPeer = new SharkTestPeerFS(ALICE_NAME, ALICE_FOLDER);
 // create a component factory
-SharkCertificateComponentFactory certificateComponentFactory = new SharkCertificateComponentFactory();
+SharkPKIComponentFactory certificateComponentFactory = new SharkPKIComponentFactory();
 // register this component with shark peer - note: we use interface SharkPeer
-sharkPeer.addComponent(certificateComponentFactory, SharkCertificateComponent.class);
+sharkPeer.addComponent(certificateComponentFactory, SharkPKIComponent.class);
 // get component instance - example
-SharkComponent component = sharkPeer.getComponent(SharkCertificateComponent.class);
+SharkComponent component = sharkPeer.getComponent(SharkPKIComponent.class);
 // project "clean code" :) better use interfaces - unfortunately casting is unavoidable
-SharkCertificateComponent sharkCertificateComponent = (SharkCertificateComponent) component;
+SharkPKIComponent sharkPKIComponent = (SharkPKIComponent) component;
 
 // add you component here
 ...
