@@ -11,11 +11,11 @@ The concept is very close to PGP but easier to integrate into an ASAP environmen
 There is a [32' video explaining the concept of that component](https://mediathek.htw-berlin.de/video/SharkComponent-PKI-engl/05e1f83d9288bd6563d39f0d51299509).
 
 # Certificates
-The very core of each certificate is the public key of a user, lets say A(lice). A public key can be used by others to a) encrypt data to be sent to the user and b) to verify a digital signature.
+The very core of each certificate is the public key of a user, let's say A(lice). A public key can be used by others to a) encrypt data to be sent to the user and b) to verify a digital signature.
 
 A PKI is only as secure as the mechanism used to verify the relationship between a person's identity and their public key.
 
-Attackers try to impersonate others. An attacker, lets call him Mallory, would claim to another person (e.g. Bob) that he is actually Alice. Each good PKI should give Bob enough time and the means to verify the issuers claim. That's not an issue of computer science - it's about the real world. 
+Attackers try to impersonate others. An attacker, let's call him Mallory, would claim to another person (e.g. Bob) that he is actually Alice. Each good PKI should give Bob enough time and the means to verify the issuer's claim. That's not an issue of computer science - it's about the real world. 
 
 Recipients of a public key must ensure that this key belongs to that person (technical term: _subject_). Mallory will always try to trick others. He is to blame. But recipients are even more to blame if they neglect to perform a reasonable verification. Bob should look at Mallory, ask for an ID or something like that and realize that he is not Alice.
 
@@ -24,9 +24,9 @@ Receivers can create a certificate if they are convinced of _subjects'_ identity
 
 A certificate is a proclamation of the _issuer_: 
 
-_I, the __issuer__ (Bob), hereby proclaim, that this public key belongs to the __subject__ (Alice). I sign it._
+_I, the __issuer__ (Bob), hereby proclaim that this public key belongs to the __subject__ (Alice). I sign it._
 
-A certificate contains at least: Subject (name, id or both), issuer (name, id or both), subjects' public key. There is usually a "valid since and until" timestamp. Lets use the abbreviation: **cert(B,A) - B signed A**.
+A certificate contains at least: Subject (name, id or both), issuer (name, id or both), subjects' public key. There is usually a "valid since and until" timestamp. Let's use the abbreviation: **cert(B,A) - B signed A**.
 
 ## Verifying
 Even Alice would be interested in getting this certificate. Why is that? She could present this certificate to others, e.g. C(lara). Clara would try to verify the signature.
@@ -46,13 +46,13 @@ Signing a public key is a very critical moment in each PKI. An _issuer_ must ens
 ### Signing Failure
 We use the term _signing failure_ for this probability. Probabilities range from 0% (never happens) to 100% (always happens). We shorten the numbers and use integer values from 0 (= 0% never makes any mistake) to 10 (= 100% is always cheated).
 
-Each person in our PKI can define a _signing failure_ for any other person. This number is never published. The _signing failure_ describes e.g. Alice' estimate of how easy Bob can be cheated. Most likely, estimations of Alice and Clara will differ.
+Each person in our PKI can define a _signing failure_ for any other person. This number is never published. The _signing failure_ describes e.g. Alice's estimate of how easy Bob can be cheated. Most likely, estimations of Alice and Clara will differ.
 
 _Signing failure_ is *not* a measure of how much people like each other. Alice and Bob could be very close friends. Nevertheless, Alice could estimate that Bob is somewhat sloppy in this matter. Maybe it is part of his charming nature. That doesn't make his Certificates better, though. Maybe Clara does not like Alice at all but has to admit that she is very thorough in this matter.
 
 The _signing failure_ estimation is not a measure of friendship but of thoroughness.
 
-Lets use this abbreviation: **sf(B,5) - signing failure of B is estimated 5 (== 50%)**
+Let's use this abbreviation: **sf(B,5) - signing failure of B is estimated 5 (== 50%)**
 
 In this lib we define:
 * sf(yourself, 0). We never make mistakes. 
@@ -66,15 +66,15 @@ Public keys are used to sign (and to encrypt) data. A certificate is one example
 
 By verifying a signature, we verify its sender. But how sure can we be? In other words: What is the probability that we are cheated? 
 
-Bob directly received a public key from Alice. In this library, he has to assume to make no mistakes. Bob can be sure of Alice' authorship if he can verify the signature.
+Bob directly received a public key from Alice. In this library, he has to assume to make no mistakes. Bob can be sure of Alice's authorship if he can verify the signature.
 
-Clara received Alice' public key with Bobs' certificate. Lets say, Clara estimates Bobs' _signing failure_ to 5 (= 50%). Half of Bobs' certificates are false. They contain a public key. But this key does not belong to the _subject_. Bob was cheated about _subjects'_ identity during key exchange.
+Clara received Alice's public key with Bob's certificate. Let's say, Clara estimates Bob's _signing failure_ to 5 (= 50%). Half of Bob's certificates are false. They contain a public key. But this key does not belong to the _subject_. Bob was cheated about _subjects'_ identity during key exchange.
 
 Clara has got a message. It is signed by Alice. Clara got Alice public key from Bob. Ironically, the situation is very clear if she *cannot* verify the signature. This message is most probably not from Alice. 
 
-It becomes more complex, if Clara *can* verify the signature. She can calculate: Due to her estimation of Bobs' _signing failure_, the chance to work with a wrong public key is 50%. 
+It becomes more complex, if Clara *can* verify the signature. She can calculate: Due to her estimation of Bob's _signing failure_, the chance to work with a wrong public key is 50%. 
 
-What is the probability that this message is from Alice after a successful verification? 50% of course. Only half of Bobs' certificates are false. The other half are ok.
+What is the probability that this message is from Alice after a successful verification? 50% of course. Only half of Bob's certificates are false. The other half are ok.
 
 _Identity Assurance_ is a probability. How sure can we be of senders' identity after a successful verification? It is a product.
 
@@ -92,22 +92,22 @@ In other words: There is a 80% chance that we have got the right public key.
 
 Unfortunately, we cannot verify this certificate directly. We never met Clara in person. We have a certificate issued by Bob, though. We think of Bob very highly but is is often distracted. We assume 50% of his certificates are wrong.
 
-In other words: There is a 50% chance that we have got the right public key of Clara. We assumed that we have an 80% chance that Clara signed Davids' certificate correctly. We have a 0,5 * 0,8 = 0,4 = 40% chance that we have got the right public key of David.
+In other words: There is a 50% chance that we have got the right public key of Clara. We assumed that we have an 80% chance that Clara signed David's certificate correctly. We have a 0,5 * 0,8 = 0,4 = 40% chance that we have got the right public key of David.
 
 Unfortunately, we have not met Bob in person. We have a certificate issued by Alice. We assigned her the lowest _signature failure_ possible (1 == 10%).
 
-In other words: there is a 90% chance that we have got the right public key of Bob. Lets calculate: 0,9 * 0,4 = 0,36 = 36%. We have a 36% chance so far that we have got Davids' right public key. Fortunately, we met Alice directly. We make no mistakes. Identity assurance is not getting worse. Let's calculate: 1 * 0,36 = 0,36 = 36%.
+In other words: there is a 90% chance that we have got the right public key of Bob. Let's calculate: 0,9 * 0,4 = 0,36 = 36%. We have a 36% chance so far that we have got David's right public key. Fortunately, we met Alice directly. We make no mistakes. Identity assurance is not getting worse. Let's calculate: 1 * 0,36 = 0,36 = 36%.
 
 Answer: Our _identity assurance_ of David is 36% = 4 in our example.
 
 ### broken certificate chain - what assurance now?
-Lets assume we don't have a public key of Bob. Maybe we have no certificate from Alice (cert(A,B)) or this certificate is outdated. What now? We have a signed message. We have got the required public key. It is signed by Clara. Her key is signed by Bob. We cannot verify Bob. But hey, there are so many people involved. This must count for something.
+Let's assume we don't have a public key of Bob. Maybe we have no certificate from Alice (cert(A,B)) or this certificate is outdated. What now? We have a signed message. We have got the required public key. It is signed by Clara. Her key is signed by Bob. We cannot verify Bob. But hey, there are so many people involved. This must count for something.
 
-No, it does not. It is not about social relations. It is a simple calculation. We cannot verify Bobs' certificate. We have no idea if there even is  a real person behind this public key. The whole Bob, Clara, David chain can be a ploy.
+No, it does not. It is not about social relations. It is a simple calculation. We cannot verify Bob's certificate. We have no idea if there even is  a real person behind this public key. The whole Bob, Clara, David chain can be a ploy.
 
 If you know those people, meet them and exchange keys.
 
-_Identity assurance_ is 0 if we have not got a public key directly and if their is no unbroken chain of certificates that leads to the sender.
+_Identity assurance_ is 0 if we have not got a public key directly and if there is no unbroken chain of certificates that leads to the sender.
 
 ## Rules for better assurance
 How can we improve identity assurance?
